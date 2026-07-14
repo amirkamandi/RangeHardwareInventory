@@ -1,0 +1,11 @@
+# Script output
+*.csv
+Temp/
+
+# OS junk
+Thumbs.db
+.DS_Store
+
+# Editor
+.vscode/
+*.user
