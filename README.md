@@ -51,6 +51,8 @@ admin asks right after a scan:
 was installed. **Anything over 10 days is highlighted red** — these are
 the machines you can't currently confirm are patched.
 
+![Update status column - red highlights show machines over 10 days since last update](screenshots/update-status.png)
+
 ### 2. "Which machines have local admins that shouldn't be there?"
 `LocalAdmins` lists every member of the local **Administrators** group on
 each machine, in `DOMAIN\User` format. This surfaces:
@@ -66,6 +68,17 @@ each machine, in `DOMAIN\User` format. This surfaces:
 profiles (Domain / Private / Public). `FirewallAllEnabled` is a quick
 `True`/`False` summary — **colored red the instant any one profile is
 disabled** — so an exposed machine doesn't get lost in a long list.
+
+![Firewall status columns - red highlights show machines with any profile disabled](screenshots/firewall-status.png)
+
+### 4. "Which machines aren't licensed, or need a reboot, or have unusual Office installs?"
+`WindowsActivation` flags anything other than `Licensed` in red.
+`UptimeDays` uses a green-to-red heat map so long-running machines that
+are overdue for a reboot stand out. `OfficeVersion` shows every detected
+Office install per machine (Click-to-Run and MSI) side by side, making it
+easy to spot mismatched editions/versions across the fleet.
+
+![Uptime, activation, and Office version columns](screenshots/office-license-status.png)
 
 Two more columns get the same treatment:
 
